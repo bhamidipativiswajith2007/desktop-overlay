@@ -1,13 +1,22 @@
 <!DOCTYPE html>
 <html>
 <body>
+  for msgs
+  <input
+  id="messageInput"
+  type="text"
+  placeholder="Type message..."
+/>
+<button onclick="sendMessage()">
+  Send
+</button>
 
 <canvas id="canvas"></canvas>
 
 <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
 
 <script>
-const socket = io("http://localhost:3000");
+const socket = io("https://desktop-overlay.onrender.com");
 
 const canvas = document.getElementById("canvas");
 
@@ -38,6 +47,14 @@ canvas.addEventListener("mousemove", (e) => {
   });
 
 });
+//
+function sendMessage() {
+
+  const message =
+    document.getElementById("messageInput").value;
+console.log("Sending message:", message);
+  socket.emit("message", message);
+}
 </script>
 
 </body>

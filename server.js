@@ -22,6 +22,11 @@ io.on("connection", (socket) => {
   socket.on("disconnect", () => {
     console.log("User disconnected");
   });
+
+ socket.on("message", (msg) => {
+  io.emit("message", msg);
+});
+
 });
 
 server.listen(3000, () => {
